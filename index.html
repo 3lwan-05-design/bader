@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#d4a359" />
+  <title>BADER — Modern Clothing Store</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 22 12 12 22 2 12z' fill='%23e0b36a'/%3E%3Cpath d='M12 7.2 16.8 12 12 16.8 7.2 12z' fill='%230c0c10'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#f0ece8; --surface:#f8f5f1; --text:#1a1a1a; --muted:#666360; --border:#ddd8d2; --accent:#C82E2B; --accent-dark:#6E1818; --shadow:0 12px 32px rgba(0,0,0,.10); --radius:18px; --danger:#C82E2B; }
+    [data-theme="dark"] { --bg:#0c0c10; --surface:#16161d; --text:#f3f3f7; --muted:#9b9ba8; --border:#262632; --accent:#e0b36a; --accent-dark:#c99749; --shadow:0 12px 32px rgba(0,0,0,.45); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+    /* Remove blue focus outline on mouse click; keep for keyboard navigation */
+    *, *:focus, *:focus-visible, *:active { outline: none !important; box-shadow: none !important; }
+    *:focus-visible { outline: 2px solid var(--accent) !important; outline-offset: 2px; }
+    body { -webkit-tap-highlight-color: transparent; }
+    /* Remove blue text-selection highlight */
+    ::selection { background: transparent; color: inherit; }
+    ::-moz-selection { background: transparent; color: inherit; }
+    body { font-family:'Plus Jakarta Sans','Cairo',sans-serif; background:var(--bg); color:var(--text); transition:background-color .3s ease,color .3s ease; overflow-x:hidden; min-height:100vh; }
+    [dir="rtl"] body { font-family:'Cairo','Plus Jakarta Sans',sans-serif; }
+    .cursor-dot,.cursor-ring { position:fixed; top:0; left:0; pointer-events:none; z-index:9999; border-radius:50%; transform:translate(-50%,-50%); }
+    .cursor-dot { width:7px; height:7px; background:var(--accent); }
+    .cursor-ring { width:36px; height:36px; border:2px solid var(--accent); transition:width .2s ease,height .2s ease,background-color .2s ease; }
+    .cursor-ring.hovered { width:56px; height:56px; background:rgba(212,163,89,.14); }
+    @media (pointer:coarse){ .cursor-dot,.cursor-ring{display:none;} }
+    .container { width:min(1280px,94%); margin:0 auto; }
+    .navbar { position:sticky; top:0; z-index:100; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); background:rgba(240,236,232,.85); border-bottom:1px solid var(--border); }
+    [data-theme="dark"] .navbar { background:rgba(12,12,16,.8); }
+    .nav-content { height:72px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { display:flex; align-items:center; gap:8px; font-size:1.45rem; font-weight:800; letter-spacing:3px; cursor:pointer; user-select:none; flex-shrink:0; }
+    .brand-mark { color:var(--accent); display:inline-flex; vertical-align:middle; transition:transform .45s ease; }
+    .brand:hover .brand-mark { transform:rotate(180deg); }
+    .brand-mark svg { flex:none; }
+    .nav-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+    .lang-switch { display:flex; background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:3px; }
+    .lang-btn { border:none; background:transparent; color:var(--muted); padding:5px 10px; border-radius:999px; font-size:.78rem; font-weight:700; cursor:pointer; }
+    .lang-btn.active { background:var(--accent); color:#111; }
+    .icon-btn,.cart-btn { border:1px solid var(--border); background:var(--surface); color:var(--text); padding:8px 14px; border-radius:999px; cursor:pointer; display:flex; align-items:center; gap:7px; font-weight:600; font-size:.9rem; }
+    .badge { background:var(--accent); color:#111; font-size:.75rem; font-weight:800; padding:2px 7px; border-radius:999px; }
+    .hero { position:relative; min-height:78vh; display:flex; align-items:center; overflow:hidden; border-bottom:1px solid var(--border); background:linear-gradient(180deg,#e0dbd5 0%,var(--bg) 100%); }
+    [data-theme="dark"] .hero { background:var(--bg); }
+    #hero3d { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
+    .hero-inner { position:relative; z-index:2; pointer-events:none; width:100%; }
+    .hero-text { max-width:560px; pointer-events:auto; }
+    .pill { display:inline-block; padding:6px 14px; border-radius:999px; background:rgba(212,163,89,.16); color:var(--accent); font-size:.78rem; font-weight:700; letter-spacing:1.5px; margin-bottom:18px; }
+    .hero h1 { font-size:clamp(2rem,5vw,3.8rem); line-height:1.1; margin-bottom:16px; }
+    .hero p { color:var(--muted); font-size:1.05rem; line-height:1.6; margin-bottom:28px; }
+    .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--accent); color:#111; border:none; padding:13px 26px; border-radius:12px; font-weight:700; text-decoration:none; cursor:pointer; transition:transform .2s ease,background .2s ease; font-size:1rem; }
+    .btn-primary:hover { background:var(--accent-dark); transform:translateY(-2px); }
+    .btn-primary svg { flex:none; }
+    .btn-outline { background:transparent; border:1px solid var(--border); color:var(--text); padding:8px 16px; border-radius:10px; cursor:pointer; }
+    .btn-danger { background:var(--danger); color:#fff; border:none; padding:8px 16px; border-radius:10px; cursor:pointer; font-weight:600; }
+    .full-w { width:100%; }
+    .section { padding:64px 0; }
+    .section-header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px; margin-bottom:32px; }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; }
+    .filter-btn { border:1px solid var(--border); background:var(--surface); color:var(--text); padding:8px 16px; border-radius:999px; cursor:pointer; font-weight:600; font-size:.9rem; display:inline-flex; align-items:center; gap:7px; transition:transform .2s ease,border-color .2s ease; }
+    .filter-btn:hover { transform:translateY(-2px); border-color:var(--accent); }
+    .filter-btn svg { flex:none; opacity:.8; transition:transform .25s ease; }
+    .filter-btn:hover svg { transform:scale(1.2) rotate(-6deg); }
+    .filter-btn.active svg { opacity:1; }
+    .filter-btn.active { background:var(--text); color:var(--bg); border-color:var(--text); }
+    .empty-cart-ic { display:flex; justify-content:center; margin-bottom:8px; color:var(--muted); opacity:.6; }
+    .tab-btn { display:inline-flex; align-items:center; gap:7px; }
+    .tab-btn svg { flex:none; }
+    .products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:24px; perspective:1000px; }
+    .product-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); transition:transform .18s ease-out; transform-style:preserve-3d; }
+    .product-img { width:100%; height:290px; object-fit:cover; display:block; }
+    .product-info { padding:18px; }
+    .product-title { font-size:1.05rem; font-weight:700; margin-bottom:6px; }
+    .product-meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:8px; }
+    .price { color:var(--accent); font-weight:800; font-size:1.1rem; }
+    .stock-tag { font-size:.78rem; color:var(--muted); }
+    .size-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+    .size-chip { border:1px solid var(--border); background:var(--bg); color:var(--text); padding:4px 10px; border-radius:999px; font-size:.78rem; font-weight:700; }
+    .product-controls { display:flex; gap:8px; }
+    .size-select { background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px; flex:0 0 70px; }
+    .drawer { position:fixed; top:0; right:-440px; width:min(440px,100vw); height:100vh; height:100dvh; background:var(--surface); border-left:1px solid var(--border); z-index:300; display:flex; flex-direction:column; transition:right .3s ease; box-shadow:var(--shadow); }
+    [dir="rtl"] .drawer { right:auto; left:-440px; border-left:none; border-right:1px solid var(--border); }
+    [dir="rtl"] .drawer.open { left:0; right:auto; }
+    .drawer.open { right:0; }
+    .drawer-header,.modal-header { padding:18px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+    .close-btn { background:transparent; border:none; color:var(--text); font-size:1.25rem; cursor:pointer; }
+    .drawer-body { flex:1; overflow-y:auto; padding:16px 20px; }
+    .cart-item { display:flex; flex-direction:column; gap:8px; padding:12px 0; border-bottom:1px solid var(--border); }
+    .cart-item-row { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .drawer-footer { padding:16px 20px; border-top:1px solid var(--border); }
+    .total-row { display:flex; justify-content:space-between; margin-bottom:14px; font-size:1.1rem; }
+    .checkout-form,.stack-form { display:flex; flex-direction:column; gap:10px; }
+    input,select,textarea { padding:11px 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-family:inherit; font-size:1rem; width:100%; }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,.6); backdrop-filter:blur(6px); z-index:400; display:none; align-items:center; justify-content:center; padding:16px; }
+    .modal-backdrop.open { display:flex; }
+    .modal-card { background:var(--surface); border:1px solid var(--border); border-radius:20px; width:min(820px,100%); max-height:92vh; overflow-y:auto; padding-bottom:20px; }
+    #adminLoginView,#adminDashboardView { padding:20px; }
+    .hidden { display:none !important; }
+    .admin-topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; }
+    .admin-tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .tab-btn { padding:8px 16px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); cursor:pointer; }
+    .tab-btn.active { background:var(--accent); color:#111; font-weight:700; }
+    .grid-form { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:24px; }
+    .span-2 { grid-column:span 2; }
+    .admin-list { display:flex; flex-direction:column; gap:10px; }
+    .admin-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:12px; border:1px solid var(--border); border-radius:12px; background:var(--bg); }
+    .error-msg { color:#e5484d; font-size:.9rem; }
+    .muted { color:var(--muted); }
+    .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px); background:var(--text); color:var(--bg); padding:12px 22px; border-radius:999px; font-weight:600; z-index:500; opacity:0; transition:transform .25s ease,opacity .25s ease; max-width:90vw; text-align:center; }
+    .toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
+    .footer { text-align:center; padding:28px; border-top:1px solid var(--border); color:var(--muted); }
+    .img-upload-box { border:2px dashed var(--border); border-radius:12px; padding:16px; text-align:center; background:var(--bg); }
+    .img-preview { max-width:100%; max-height:180px; border-radius:10px; margin-top:10px; display:none; }
+    .img-preview.show { display:block; margin:10px auto 0; }
+    .cp-box { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px; max-width:420px; width:100%; }
+    .size-checks { display:flex; gap:12px; flex-wrap:wrap; margin:8px 0; }
+    .size-checks label { display:flex; align-items:center; gap:6px; font-weight:600; }
+    .edit-badge { background:var(--accent); color:#111; padding:2px 8px; border-radius:6px; font-size:.75rem; font-weight:700; }
+    @media (max-width:768px){
+      .nav-content { height:auto; padding:12px 0; flex-wrap:wrap; }
+      .brand { font-size:1.2rem; }
+      .hero { min-height:60vh; }
+      .hero-text { max-width:100%; }
+      .products-grid { grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:14px; }
+      .product-img { height:200px; }
+      .section { padding:40px 0; }
+      .grid-form { grid-template-columns:1fr; }
+      .span-2 { grid-column:span 1; }
+    }
+    @media (max-width:480px){
+      .products-grid { grid-template-columns:repeat(2,1fr); gap:10px; }
+      .product-img { height:160px; }
+      .product-info { padding:10px; }
+      .product-title { font-size:.9rem; }
+      .price { font-size:.95rem; }
+    }
+    @media (min-width:1920px){
+      .container { width:min(1600px,90%); }
+      .hero h1 { font-size:4.5rem; }
+      .products-grid { grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:32px; }
+      .product-img { height:360px; }
+    }
+    @media (min-width:2560px){ html { font-size:18px; } .container { width:min(2000px,88%); } }
+  </style>
+</head>
+<body>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand" id="brandLogo" title="BADER">
+        <span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12z"/><path d="M12 7.2 16.8 12 12 16.8 7.2 12z"/></svg></span>
+        <span class="brand-text">BADER</span>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="ar">AR</button>
+        </div>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle Dark Mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button class="cart-btn" id="openCartBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-label" data-i18n="cart">Cart</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <canvas id="hero3d"></canvas>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="pill" data-i18n="heroBadge">NEW COLLECTION 2026</span>
+        <h1 data-i18n="heroTitle">Elevate Your Everyday Style</h1>
+        <p data-i18n="heroSubtitle">Crafted streetwear and luxury essentials designed for comfort, durability, and bold presence.</p>
+        <a href="#catalog" class="btn-primary" data-i18n="shopNow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Shop Collection</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container section" id="catalog">
+    <div class="section-header">
+      <h2 data-i18n="ourCollection">Our Collection</h2>
+      <div class="filters" id="categoryFilters">
+        <button class="filter-btn active" data-cat="all" data-i18n="catAll"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All</button>
+        <button class="filter-btn" data-cat="hoodies" data-i18n="catHoodies"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3 5 4.5v6.2l2 .8V21h10v-9.5l2-.8V4.5L15.5 3A4.5 4.5 0 0 1 8.5 3z"/><path d="M9.5 9h5M10 3.5l.8 3M14 3.5l-.8 3"/></svg>Hoodies</button>
+        <button class="filter-btn" data-cat="jackets" data-i18n="catJackets"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3 5 5v6l2 1v9h10v-9l2-1V5l-4.5-2-2.5 3-2.5-3z"/><path d="M12 6v15"/></svg>Jackets</button>
+        <button class="filter-btn" data-cat="tshirts" data-i18n="catTshirts"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.1a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.3-2.2z"/></svg>T-Shirts</button>
+        <button class="filter-btn" data-cat="pants" data-i18n="catPants"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="3.5" rx="1"/><path d="M8 6.5 7 21h3.3l1.7-10.5L13.7 21H17l-1-14.5z"/></svg>Pants</button>
+        <button class="filter-btn" data-cat="glasses" data-i18n="catGlasses"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="14" r="3.2"/><circle cx="18" cy="14" r="3.2"/><path d="M9.3 13.6c1-1 4.4-1 5.4 0M3.2 6.5l2.2 4.9M20.8 6.5l-2.2 4.9"/></svg>Glasses</button>
+        <button class="filter-btn" data-cat="shoes" data-i18n="catShoes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.8c0-1.6 1-2.6 2.6-3.1L10 11.8l2.6 1.7 3.9 1.1c2 .6 3.5 1.5 3.5 3v1.4H3v-2.2z"/><path d="M3 18.9h18M10.4 11.9l.7 2.6M13.4 13.7l.6 2.3"/></svg>Shoes</button>
+      </div>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </main>
+
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3 data-i18n="yourCart">Your Cart</h3>
+      <button class="close-btn" id="closeCartBtn">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span data-i18n="total">Total</span>
+        <strong id="cartTotal">0 MAD</strong>
+      </div>
+      <form id="checkoutForm" class="checkout-form">
+        <input type="text" id="custName" required data-i18n-placeholder="fullName" placeholder="Full Name" />
+        <input type="tel" id="custPhone" required data-i18n-placeholder="phone" placeholder="Phone Number" />
+        <input type="text" id="custCity" required data-i18n-placeholder="city" placeholder="City" />
+        <input type="text" id="custAddress" required data-i18n-placeholder="address" placeholder="Delivery Address" />
+        <button type="submit" class="btn-primary full-w" data-i18n="placeOrder"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Confirm Order (COD)</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12z"/><path d="M12 7.2 16.8 12 12 16.8 7.2 12z"/></svg></span> BADER — Admin Panel</h3>
+        <button class="close-btn" id="closeAdminBtn">✕</button>
+      </div>
+      <div id="adminLoginView">
+        <form id="adminLoginForm" class="stack-form">
+          <p class="muted" data-i18n="adminAuthHint">Enter administrator password to access dashboard.</p>
+          <p id="cloudStatus" style="font-size:.8rem;font-weight:700;text-align:center;padding:6px;border-radius:8px;background:var(--bg);"></p>
+          <input type="password" id="adminPasswordInput" required placeholder="Password" />
+          <p class="error-msg" id="adminLoginError"></p>
+          <button type="submit" class="btn-primary" data-i18n="login"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg>Sign In</button>
+        </form>
+      </div>
+      <div id="adminDashboardView" class="hidden">
+        <div class="admin-topbar">
+          <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="productsTab" data-i18n="products"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>Products</button>
+            <button class="tab-btn" data-tab="ordersTab" data-i18n="orders"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M9 11h6M9 15h6"/></svg>Orders</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-outline" id="changePwdBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><circle cx="7" cy="17" r="4"/><path d="M10.5 13.5L21 3"/><path d="M18 6l3 3"/></svg>Change Password</button>
+            <button class="btn-outline" id="adminLogoutBtn" data-i18n="logout"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logout</button>
+          </div>
+        </div>
+
+        <div id="changePwdBox" class="hidden" style="margin-bottom:20px;">
+          <div class="cp-box">
+            <h4 style="margin-bottom:12px;">Change Admin Password</h4>
+            <div class="stack-form">
+              <input type="password" id="cpCurrent" placeholder="Current password" />
+              <input type="password" id="cpNew" placeholder="New password (min 6 chars)" />
+              <input type="password" id="cpConfirm" placeholder="Confirm new password" />
+              <div style="display:flex;gap:8px;">
+                <button class="btn-primary" id="cpSaveBtn">Save</button>
+                <button class="btn-outline" id="cpCancelBtn">Cancel</button>
+              </div>
+              <p class="error-msg" id="cpError"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit Product Box -->
+        <div id="editProductBox" class="hidden" style="margin-bottom:20px;">
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:20px;">
+            <h4 style="margin-bottom:12px;">Edit Product <span class="edit-badge" id="editProdId"></span></h4>
+            <form id="editProductForm" class="grid-form">
+              <input type="text" id="editNameEn" required placeholder="Name (English)" />
+              <input type="text" id="editNameFr" required placeholder="Nom (Français)" />
+              <input type="text" id="editNameAr" required placeholder="الاسم (بالعربية)" />
+              <select id="editCategory">
+                <option value="hoodies">Hoodies</option>
+                <option value="jackets">Jackets</option>
+                <option value="tshirts">T-Shirts</option>
+                <option value="pants">Pants</option>
+              <option value="glasses">Glasses</option>
+              <option value="shoes">Shoes</option>
+              </select>
+              <input type="number" id="editPrice" required min="1" placeholder="Price (MAD)" />
+              <input type="number" id="editStock" required min="0" placeholder="Stock" />
+              <div class="span-2">
+                <label style="font-weight:600;margin-bottom:6px;display:block;">Available Sizes:</label>
+                <div class="size-checks">
+                  <label><input type="checkbox" value="S" class="edit-size-cb" /> S</label>
+                  <label><input type="checkbox" value="M" class="edit-size-cb" /> M</label>
+                  <label><input type="checkbox" value="L" class="edit-size-cb" /> L</label>
+                  <label><input type="checkbox" value="XL" class="edit-size-cb" /> XL</label>
+                </div>
+              </div>
+              <div class="span-2 img-upload-box">
+                <button type="button" class="btn-outline" id="editChooseImgBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Choose New Image (optional)</button>
+                <input type="file" id="editImageFile" accept="image/*" hidden />
+                <img id="editImgPreview" class="img-preview" alt="Preview" />
+              </div>
+              <div style="display:flex;gap:8px;" class="span-2">
+                <button type="submit" class="btn-primary">Save Changes</button>
+                <button type="button" class="btn-outline" id="editCancelBtn">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div id="productsTab" class="tab-content">
+          <form id="addProductForm" class="grid-form">
+            <input type="text" id="prodNameEn" required placeholder="Name (English)" />
+            <input type="text" id="prodNameFr" required placeholder="Nom (Français)" />
+            <input type="text" id="prodNameAr" required placeholder="الاسم (بالعربية)" />
+            <select id="prodCategory">
+              <option value="hoodies">Hoodies</option>
+              <option value="jackets">Jackets</option>
+              <option value="tshirts">T-Shirts</option>
+              <option value="pants">Pants</option>
+              <option value="glasses">Glasses</option>
+              <option value="shoes">Shoes</option>
+            </select>
+            <input type="number" id="prodPrice" required min="1" placeholder="Price (MAD)" />
+            <input type="number" id="prodStock" required min="0" placeholder="Stock" />
+            <div class="span-2">
+              <label style="font-weight:600;margin-bottom:6px;display:block;">Available Sizes (choose the ones you have):</label>
+              <div class="size-checks">
+                <label><input type="checkbox" value="S" class="add-size-cb" checked /> S</label>
+                <label><input type="checkbox" value="M" class="add-size-cb" checked /> M</label>
+                <label><input type="checkbox" value="L" class="add-size-cb" /> L</label>
+                <label><input type="checkbox" value="XL" class="add-size-cb" /> XL</label>
+              </div>
+            </div>
+            <div class="span-2 img-upload-box">
+              <button type="button" class="btn-outline" id="chooseImgBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Choose Image from Gallery</button>
+              <input type="file" id="prodImageFile" accept="image/*" hidden />
+              <p class="muted" style="margin-top:8px;font-size:.85rem;">Max 2MB. Image will be resized automatically.</p>
+              <img id="imgPreview" class="img-preview" alt="Preview" />
+            </div>
+            <button type="submit" class="btn-primary span-2" data-i18n="addProduct"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add Product</button>
+          </form>
+          <div id="adminProductsList" class="admin-list"></div>
+        </div>
+        <div id="ordersTab" class="tab-content hidden">
+          <div id="adminOrdersList" class="admin-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <p><span class="brand-mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 22 12 12 22 2 12z"/><path d="M12 7.2 16.8 12 12 16.8 7.2 12z"/></svg></span> © 2026 <strong>BADER</strong>. <span data-i18n="rights">All rights reserved.</span></p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  const STORAGE_KEYS = { products:'bader_products', orders:'bader_orders', cart:'bader_cart', theme:'bader_theme2', lang:'bader_lang', admin:'bader_admin_session', adminPwd:'bader_admin_password' };
+  const DEFAULT_ADMIN_PASSWORD = 'Bader@Admin2026!';
+  const ADMIN_PHONE = '212690401319';
+
+  // ================= SUPABASE CLOUD (ONE site = ALL devices) =================
+  // Fill these 2 values after creating your FREE project at https://supabase.com
+  // (Project Settings -> API -> Project URL + anon public key)
+  // Leave them empty ('') -> the site works offline with localStorage only.
+  const SUPABASE_URL = '';
+  const SUPABASE_ANON_KEY = '';
+  // Admin email(s) in Supabase — comma-separated for multiple admins:
+  const ADMIN_EMAILS = 'admin@bader.store';
+  const sb = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+  // ==========================================================================
+
+  // Try to sign in with any of the admin emails (password-only login UI).
+  async function sbLogin(pw) {
+    const emails = ADMIN_EMAILS.split(',').map(s => s.trim()).filter(Boolean);
+    let surfMsg = null;
+    for (const em of emails) {
+      try {
+        const { error } = await sb.auth.signInWithPassword({ email: em, password: pw });
+        if (!error) return { ok: true };
+        if (/fetch|network|timeout|offline/i.test(error.message || '')) return { ok: false, network: true };
+        // remember non-credential errors (e.g. "Email not confirmed") but keep trying other emails
+        if (!surfMsg && !/invalid login credentials/i.test(error.message || '')) surfMsg = error.message;
+      } catch (e) { return { ok: false, network: true }; }
+    }
+    return { ok: false, msg: surfMsg || 'Wrong password' };
+  }
+
+  function getAdminPassword() { return localStorage.getItem(STORAGE_KEYS.adminPwd) || DEFAULT_ADMIN_PASSWORD; }
+  function setAdminPassword(p) { localStorage.setItem(STORAGE_KEYS.adminPwd, p); }
+
+  const defaultProducts = [
+    { id:'p1', name:{en:'Oversized Essential Hoodie',fr:'Hoodie Oversize Essentiel',ar:'هودي أوفرسايز أساسي'}, category:'hoodies', price:349, stock:15, sizes:['S','M','L','XL'], image:'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80' },
+    { id:'p2', name:{en:'Urban Streetwear Jacket',fr:'Veste Streetwear Urbaine',ar:'جاكيت ستريت وير عصري'}, category:'jackets', price:599, stock:8, sizes:['M','L','XL'], image:'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80' },
+    { id:'p3', name:{en:'Minimalist Heavy Tee',fr:'T-Shirt Épais Minimaliste',ar:'تيشيرت قطني فاخر'}, category:'tshirts', price:179, stock:25, sizes:['S','M'], image:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80' },
+    { id:'p4', name:{en:'Tailored Cargo Pants',fr:'Pantalon Cargo Ajusté',ar:'سروال كارغو أنيق'}, category:'pants', price:429, stock:12, sizes:['M','L','XL'], image:'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=700&q=80' },
+    { id:'p5', name:{en:'Classic Leather Sneakers',fr:'Baskets en Cuir Classiques',ar:'أحذية رياضية جلدية كلاسيكية'}, category:'shoes', price:499, stock:10, sizes:['M','L','XL'], image:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80' },
+    { id:'p6', name:{en:'Classic Reading Glasses',fr:'Lunettes de Lecture Classiques',ar:'نظارات قراءة كلاسيكية'}, category:'glasses', price:199, stock:15, sizes:['M'], image:'https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=700&q=80' }
+  ];
+
+  function loadProducts() {
+    try { const d = JSON.parse(localStorage.getItem(STORAGE_KEYS.products)); if (Array.isArray(d) && d.length) { d.forEach(p=>{ if(!p.sizes) p.sizes=['S','M','L','XL']; }); return d; } } catch(e){}
+    localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(defaultProducts));
+    return defaultProducts.slice();
+  }
+  function saveProducts(p) { localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(p)); }
+  function loadOrders() { try { const d = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders)); return Array.isArray(d)?d:[]; } catch(e){ return []; } }
+  function saveOrders(o) { localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(o)); }
+
+  // ---------- Supabase cloud helpers (no-ops when SUPABASE_URL is empty) ----------
+  function withTimeout(p, ms) { return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms || 8000))]); }
+  async function cloudLoadProducts() {
+    if (!sb) return null;
+    try {
+      const { data, error } = await withTimeout(sb.from('products').select('*'));
+      if (error) throw error;
+      return (data || []).map(p => ({ id: p.id, name: p.name, category: p.category, price: Number(p.price), stock: Number(p.stock), sizes: Array.isArray(p.sizes) ? p.sizes : ['S','M','L','XL'], image: p.image }));
+    } catch (e) { console.warn('[sync products]', e.message || e); return null; }
+  }
+  async function cloudSaveProduct(p) {
+    if (!sb) return;
+    try {
+      const { error } = await withTimeout(sb.from('products').upsert({ id: p.id, name: p.name, category: p.category, price: p.price, stock: p.stock, sizes: p.sizes, image: p.image }, { onConflict: 'id' }));
+      if (error) console.warn('[sync save product]', error.message);
+    } catch (e) { console.warn('[sync save product]', e.message || e); }
+  }
+  async function cloudDeleteProduct(id) {
+    if (!sb) return;
+    try {
+      const { error } = await withTimeout(sb.from('products').delete().eq('id', id));
+      if (error) console.warn('[sync delete product]', error.message);
+    } catch (e) { console.warn('[sync delete product]', e.message || e); }
+  }
+  async function cloudLoadOrders() {
+    if (!sb) return null;
+    try {
+      const { data, error } = await withTimeout(sb.from('orders').select('*').order('createdAt', { ascending: false }));
+      if (error) throw error;
+      return (data || []).map(o => ({ id: o.id, customerName: o.customerName, phone: o.phone, city: o.city, address: o.address, items: o.items || [], total: Number(o.total || 0), status: o.status || 'pending', createdAt: o.createdAt }));
+    } catch (e) { console.warn('[sync orders]', e.message || e); return null; }
+  }
+  async function cloudSaveOrder(o) {
+    if (!sb) return false;
+    try {
+      const { error } = await withTimeout(sb.from('orders').insert({ id: o.id, customerName: o.customerName, phone: o.phone, city: o.city, address: o.address, items: o.items, total: o.total, status: o.status, createdAt: o.createdAt }), 6000);
+      if (error) { console.warn('[sync order]', error.message); return false; }
+      return true;
+    } catch (e) { console.warn('[sync order]', e.message || e); return false; }
+  }
+  async function cloudUpdateOrder(id, status) {
+    if (!sb) return;
+    try {
+      const { error } = await withTimeout(sb.from('orders').update({ status }).eq('id', id));
+      if (error) console.warn('[sync order status]', error.message);
+    } catch (e) { console.warn('[sync order status]', e.message || e); }
+  }
+  // Pull cloud data into localStorage + re-render. Cloud wins when it has data.
+  async function syncFromCloud() {
+    if (!sb) return;
+    const [cp, co] = await Promise.all([cloudLoadProducts(), cloudLoadOrders()]);
+    if (cp && cp.length) { products = cp; saveProducts(products); renderProducts(); }
+    if (co) { orders = co; saveOrders(orders); renderCart(); if (document.getElementById('adminModal').classList.contains('open')) loadAdminOrders(); }
+  }
+  // After first admin login: push local data to an EMPTY cloud (keeps your existing articles).
+  async function seedCloudIfEmpty() {
+    if (!sb) return;
+    const cp = await cloudLoadProducts();
+    if (cp && cp.length === 0 && products.length) { for (const p of products) await cloudSaveProduct(p); console.log('[sync] seeded ' + products.length + ' products'); }
+    const co = await cloudLoadOrders();
+    if (co && co.length === 0 && orders.length) { for (const o of orders) await cloudSaveOrder(o); console.log('[sync] seeded ' + orders.length + ' orders'); }
+  }
+  // -------------------------------------------------------------------------------
+
+  let products = loadProducts();
+  let orders = loadOrders();
+  let cart = JSON.parse(localStorage.getItem(STORAGE_KEYS.cart) || '[]');
+
+  const i18n = {
+    en: { cart:'Cart', heroBadge:'NEW COLLECTION 2026', heroTitle:'Elevate Your Everyday Style', heroSubtitle:'Crafted streetwear and luxury essentials designed for comfort, durability, and bold presence.', shopNow:'Shop Collection', ourCollection:'Our Collection', catAll:'All', catHoodies:'Hoodies', catJackets:'Jackets', catTshirts:'T-Shirts', catPants:'Pants', catGlasses:'Glasses', catShoes:'Shoes', addToCart:'Add to Cart', outOfStock:'Out of Stock', stock:'In stock', yourCart:'Your Cart', total:'Total', fullName:'Full Name', phone:'Phone Number', city:'City', address:'Delivery Address', placeOrder:'Confirm Order (COD)', emptyCart:'Your cart is empty.', addedToast:'Added to cart', orderSuccess:'Order placed successfully! ID: ', adminAuthHint:'Enter administrator password to access dashboard.', login:'Sign In', products:'Products', orders:'Orders', logout:'Logout', addProduct:'Add Product', delete:'Delete', edit:'Edit', save:'Save Changes', cancel:'Cancel', rights:'All rights reserved.', chooseImage:'Choose Image from Gallery', changePwd:'Change Password', currentPwd:'Current password', newPwd:'New password (min 6)', confirmPwd:'Confirm new password', pwdChanged:'Password changed successfully', pwdMismatch:'Passwords do not match', pwdWrong:'Current password is wrong', pwdShort:'Password too short', sendOrder:'Send order to WhatsApp', sizes:'Available sizes', qty:'Qty', size:'Size' },
+    fr: { cart:'Panier', heroBadge:'NOUVELLE COLLECTION 2026', heroTitle:'Sublimez Votre Style Quotidien', heroSubtitle:'Streetwear raffiné et essentiels luxueux conçus pour le confort, la durabilité et l’élégance.', shopNow:'Voir la Collection', ourCollection:'Notre Collection', catAll:'Tout', catHoodies:'Hoodies', catJackets:'Vestes', catTshirts:'T-Shirts', catPants:'Pantalons', catGlasses:'Lunettes', catShoes:'Chaussures', addToCart:'Ajouter au panier', outOfStock:'Rupture de stock', stock:'En stock', yourCart:'Votre Panier', total:'Total', fullName:'Nom Complet', phone:'Téléphone', city:'Ville', address:'Adresse de livraison', placeOrder:'Confirmer la commande', emptyCart:'Votre panier est vide.', addedToast:'Ajouté au panier', orderSuccess:'Commande confirmée ! Réf : ', adminAuthHint:'Entrez le mot de passe administrateur.', login:'Connexion', products:'Produits', orders:'Commandes', logout:'Déconnexion', addProduct:'Ajouter Produit', delete:'Supprimer', edit:'Modifier', save:'Enregistrer', cancel:'Annuler', rights:'Tous droits réservés.', chooseImage:'Choisir une image', changePwd:'Changer le mot de passe', currentPwd:'Mot de passe actuel', newPwd:'Nouveau mot de passe (min 6)', confirmPwd:'Confirmer le mot de passe', pwdChanged:'Mot de passe modifié', pwdMismatch:'Les mots de passe ne correspondent pas', pwdWrong:'Mot de passe actuel incorrect', pwdShort:'Mot de passe trop court', sendOrder:'Envoyer la commande sur WhatsApp', sizes:'Tailles disponibles', qty:'Qté', size:'Taille' },
+    ar: { cart:'السلة', heroBadge:'تشكيلة جديدة 2026', heroTitle:'ارتقِ بأناقتك اليومية', heroSubtitle:'ملابس عصرية بتصاميم فاخرة وجودة عالية تمنحك الراحة والتميز في كل مناسبة.', shopNow:'تسوق الآن', ourCollection:'تشكيلتنا', catAll:'الكل', catHoodies:'هوديز', catJackets:'جاكيتات', catTshirts:'تيشيرتات', catPants:'سراويل', catGlasses:'نظارات', catShoes:'أحذية', addToCart:'أضف للسلة', outOfStock:'نفدت الكمية', stock:'متوفر', yourCart:'سلة المشتريات', total:'المجموع', fullName:'الاسم الكامل', phone:'رقم الهاتف', city:'المدينة', address:'عنوان التوصيل', placeOrder:'تأكيد الطلب (الدفع عند الاستلام)', emptyCart:'السلة فارغة حالياً.', addedToast:'تمت الإضافة إلى السلة', orderSuccess:'تم تسجيل طلبك بنجاح! رقم الطلب: ', adminAuthHint:'أدخل كلمة مرور المدير للوصول إلى لوحة التحكم.', login:'تسجيل الدخول', products:'المنتجات', orders:'الطلبات', logout:'تسجيل الخروج', addProduct:'إضافة منتج', delete:'حذف', edit:'تعديل', save:'حفظ التغييرات', cancel:'إلغاء', rights:'جميع الحقوق محفوظة.', chooseImage:'اختر صورة من المعرض', changePwd:'تغيير كلمة المرور', currentPwd:'كلمة المرور الحالية', newPwd:'كلمة المرور الجديدة (6 أحرف min)', confirmPwd:'تأكيد كلمة المرور', pwdChanged:'تم تغيير كلمة المرور', pwdMismatch:'كلمات المرور غير متطابقة', pwdWrong:'كلمة المرور الحالية خاطئة', pwdShort:'كلمة المرور قصيرة جداً', sendOrder:'إرسال الطلب عبر WhatsApp', sizes:'المقاسات المتوفرة', qty:'الكمية', size:'المقاس' }
+  };
+
+  let currentLang = localStorage.getItem(STORAGE_KEYS.lang) || 'en';
+  let currentCategory = 'all';
+  let currentImageData = null;
+  let editingProductId = null;
+  let editImageData = null;
+  let heroMesh = null, heroCage = null, heroLight2 = null;
+
+  function escapeHTML(str) { return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+  function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2800); }
+  function saveCart() { localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart)); renderCart(); }
+
+  // Security: session timeout (30 min inactivity)
+  let sessionTimer = null;
+  function resetSessionTimer() {
+    clearTimeout(sessionTimer);
+    if (sessionStorage.getItem(STORAGE_KEYS.admin) === '1') {
+      sessionTimer = setTimeout(() => {
+        sessionStorage.removeItem(STORAGE_KEYS.admin);
+        showToast('Session expired. Please login again.');
+        if (document.getElementById('adminModal').classList.contains('open')) {
+          document.getElementById('adminDashboardView').classList.add('hidden');
+          document.getElementById('adminLoginView').classList.remove('hidden');
+        }
+      }, 30 * 60 * 1000);
+    }
+  }
+  ['mousemove','keydown','click','scroll'].forEach(ev => addEventListener(ev, resetSessionTimer, {passive:true}));
+
+  // ================= CURSOR =================
+  (function(){
+    const dot = document.getElementById('cursorDot'), ring = document.getElementById('cursorRing');
+    if(!dot||!ring) return;
+    let mx=innerWidth/2, my=innerHeight/2, rx=mx, ry=my;
+    addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; dot.style.left=mx+'px'; dot.style.top=my+'px'; });
+    function anim(){ rx+=(mx-rx)*.16; ry+=(my-ry)*.16; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(anim); }
+    anim();
+    document.addEventListener('mouseover', e => {
+      if(e.target.closest('a,button,select,input,.brand,.product-card,.img-upload-box')) ring.classList.add('hovered');
+      else ring.classList.remove('hovered');
+    });
+  })();
+
+  // ================= 3D HERO =================
+  (function(){
+    const canvas = document.getElementById('hero3d');
+    if(!canvas || !window.THREE) return;
+    const accentHex = document.documentElement.getAttribute('data-theme') === 'dark' ? 0xe0b36a : 0xC82E2B;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(50, canvas.clientWidth/canvas.clientHeight, .1, 100);
+    camera.position.z = 6;
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+    const mesh = new THREE.Mesh(new THREE.TorusKnotGeometry(1.35,.38,140,24), new THREE.MeshStandardMaterial({color:accentHex, metalness:.78, roughness:.22}));
+    mesh.position.x = 1.6; scene.add(mesh);
+    heroMesh = mesh;
+    const cage = new THREE.Mesh(new THREE.IcosahedronGeometry(2.3,1), new THREE.MeshBasicMaterial({color:accentHex, wireframe:true, transparent:true, opacity:.14}));
+    cage.position.x = 1.6; scene.add(cage);
+    heroCage = cage;
+    const l1 = new THREE.DirectionalLight(0xffffff,1.4); l1.position.set(4,5,5); scene.add(l1);
+    const l2 = new THREE.PointLight(accentHex,1.6); l2.position.set(-4,-3,3); scene.add(l2);
+    heroLight2 = l2;
+    scene.add(new THREE.AmbientLight(0xffffff,.5));
+    let tx=0, ty=0;
+    addEventListener('mousemove', e => { tx=(e.clientX/innerWidth-.5)*.8; ty=(e.clientY/innerHeight-.5)*.8; });
+    function resize(){
+      if(!canvas.parentElement) return;
+      const w=canvas.parentElement.clientWidth, h=canvas.parentElement.clientHeight;
+      camera.aspect=w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h);
+      mesh.position.x = w<768?0:1.7; cage.position.x=mesh.position.x;
+    }
+    addEventListener('resize', resize); resize();
+    function anim(){
+      requestAnimationFrame(anim);
+      mesh.rotation.x += .005 + (ty-mesh.rotation.x)*.02;
+      mesh.rotation.y += .008 + (tx-mesh.rotation.y)*.02;
+      cage.rotation.y -= .003; cage.rotation.x += .002;
+      renderer.render(scene,camera);
+    }
+    anim();
+  })();
+
+  // ================= THEME =================
+  const themeToggle = document.getElementById('themeToggle');
+  function applyTheme(t){
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem(STORAGE_KEYS.theme, t);
+    themeToggle.innerHTML = t==='dark'
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    const hx = t === 'dark' ? 0xe0b36a : 0xC82E2B;
+    if (heroMesh) heroMesh.material.color.setHex(hx);
+    if (heroCage) heroCage.material.color.setHex(hx);
+    if (heroLight2) heroLight2.color.setHex(hx);
+  }
+  applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || 'dark');
+  themeToggle.addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'));
+
+  // ================= LANGUAGE =================
+  function applyLanguage(lang){
+    currentLang = lang;
+    localStorage.setItem(STORAGE_KEYS.lang, lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang===lang));
+    const dict = i18n[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const t = dict[el.dataset.i18n];
+      if (!t) return;
+      const sv = el.querySelector('svg');           // keep icons when swapping language
+      if (sv) el.innerHTML = sv.outerHTML + escapeHTML(t);
+      else el.textContent = t;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { if(dict[el.dataset.i18nPlaceholder]) el.placeholder = dict[el.dataset.i18nPlaceholder]; });
+    const cib = document.getElementById('chooseImgBtn'); if(cib) cib.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>' + dict.chooseImage;
+    renderProducts(); renderCart();
+  }
+  document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLanguage(b.dataset.lang)));
+
+  // ================= PRODUCTS =================
+  function renderProducts(){
+    const grid = document.getElementById('productsGrid');
+    const dict = i18n[currentLang];
+    const filtered = currentCategory==='all' ? products : products.filter(p=>p.category===currentCategory);
+    const IC_CART = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12.5a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.3L21 7H6"/></svg>';
+    const IC_BAN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/></svg>';
+    grid.innerHTML = filtered.map(p => {
+      const title = escapeHTML(p.name[currentLang] || p.name.en);
+      const disabled = p.stock<=0 ? 'disabled' : '';
+      const btnText = p.stock<=0 ? dict.outOfStock : dict.addToCart;
+      const sizes = (p.sizes && p.sizes.length) ? p.sizes : ['S','M','L','XL'];
+      const sizeOpts = sizes.map(s => `<option value="${s}">${s}</option>`).join('');
+      const chips = sizes.map(s => `<span class="size-chip">${s}</span>`).join('');
+      const imgSrc = p.image.startsWith('data:') ? p.image : escapeHTML(p.image);
+      return `<article class="product-card" data-id="${escapeHTML(p.id)}">
+        <img class="product-img" src="${imgSrc}" alt="${title}" loading="lazy" />
+        <div class="product-info">
+          <h3 class="product-title">${title}</h3>
+          <div class="size-chips">${chips}</div>
+          <div class="product-meta"><span class="price">${p.price} MAD</span><span class="stock-tag">${dict.stock}: ${p.stock}</span></div>
+          <div class="product-controls">
+            <select class="size-select">${sizeOpts}</select>
+            <button class="btn-primary full-w add-cart-btn" ${disabled}>${disabled ? IC_BAN : IC_CART}${btnText}</button>
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+    grid.querySelectorAll('.product-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX-r.left)/r.width - .5;
+        const y = (e.clientY-r.top)/r.height - .5;
+        card.style.transform = `rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform=''; });
+    });
+  }
+  document.getElementById('categoryFilters').addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if(!btn) return;
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCategory = btn.dataset.cat;
+    renderProducts();
+  });
+
+  // ================= CART =================
+  document.getElementById('productsGrid').addEventListener('click', e => {
+    const btn = e.target.closest('.add-cart-btn');
+    if(!btn) return;
+    const card = btn.closest('.product-card');
+    const id = card.dataset.id;
+    const size = card.querySelector('.size-select').value;
+    const prod = products.find(p=>p.id===id);
+    if(!prod || prod.stock<=0) return;
+    const ex = cart.find(c=>c.id===id && c.size===size);
+    if(ex){ if(ex.qty < prod.stock) ex.qty+=1; }
+    else cart.push({id,size,qty:1});
+    saveCart();
+    showToast(i18n[currentLang].addedToast);
+  });
+
+  function renderCart(){
+    const container = document.getElementById('cartItems');
+    const countEl = document.getElementById('cartCount');
+    const totalEl = document.getElementById('cartTotal');
+    const dict = i18n[currentLang];
+    countEl.textContent = cart.reduce((a,i)=>a+i.qty,0);
+    if(cart.length===0){ container.innerHTML = `<div class="empty-cart-ic"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12.5a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.3L21 7H6"/></svg></div><p class="muted" style="text-align:center;">${dict.emptyCart}</p>`; totalEl.textContent='0 MAD'; return; }
+    let total=0;
+    container.innerHTML = cart.map((item,idx) => {
+      const prod = products.find(p=>p.id===item.id);
+      if(!prod) return '';
+      total += prod.price*item.qty;
+      const title = escapeHTML(prod.name[currentLang]||prod.name.en);
+      const sizes = (prod.sizes && prod.sizes.length) ? prod.sizes : ['S','M','L','XL'];
+      const sizeOpts = sizes.map(s => `<option value="${s}" ${s===item.size?'selected':''}>${s}</option>`).join('');
+      return `<div class="cart-item">
+        <div class="cart-item-row">
+          <strong>${title}</strong>
+          <button class="close-btn remove-cart-btn" data-idx="${idx}">✕</button>
+        </div>
+        <div class="cart-item-row">
+          <label style="font-size:.85rem;">${dict.size}:</label>
+          <select class="size-select cart-size-sel" data-idx="${idx}" style="flex:1;">${sizeOpts}</select>
+        </div>
+        <div class="cart-item-row">
+          <label style="font-size:.85rem;">${dict.qty}:</label>
+          <input type="number" min="1" max="${prod.stock}" value="${item.qty}" class="cart-qty-inp" data-idx="${idx}" style="flex:1;" />
+          <span class="muted">${prod.price} MAD × ${item.qty} = ${prod.price*item.qty} MAD</span>
+        </div>
+      </div>`;
+    }).join('');
+    totalEl.textContent = total + ' MAD';
+
+    // bind size/qty changes
+    container.querySelectorAll('.cart-size-sel').forEach(sel => {
+      sel.addEventListener('change', e => {
+        const idx = Number(e.target.dataset.idx);
+        const item = cart[idx];
+        const prod = products.find(p=>p.id===item.id);
+        const newSize = e.target.value;
+        // check duplicate
+        const dup = cart.find((c,i)=> i!==idx && c.id===item.id && c.size===newSize);
+        if(dup){ showToast('Already in cart'); e.target.value = item.size; return; }
+        item.size = newSize;
+        saveCart();
+      });
+    });
+    container.querySelectorAll('.cart-qty-inp').forEach(inp => {
+      inp.addEventListener('change', e => {
+        const idx = Number(e.target.dataset.idx);
+        const item = cart[idx];
+        const prod = products.find(p=>p.id===item.id);
+        let v = Number(e.target.value);
+        if(!Number.isInteger(v) || v<1) v=1;
+        if(v > prod.stock) v = prod.stock;
+        item.qty = v;
+        saveCart();
+      });
+    });
+  }
+  document.getElementById('cartItems').addEventListener('click', e => {
+    const btn = e.target.closest('.remove-cart-btn');
+    if(!btn) return;
+    cart.splice(Number(btn.dataset.idx),1);
+    saveCart();
+  });
+  const cartDrawer = document.getElementById('cartDrawer');
+  document.getElementById('openCartBtn').addEventListener('click', () => cartDrawer.classList.add('open'));
+  document.getElementById('closeCartBtn').addEventListener('click', () => cartDrawer.classList.remove('open'));
+
+  document.getElementById('checkoutForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if(cart.length===0) return;
+    const form = e.target;
+    const db = loadProducts();
+    let total = 0;
+    const verified = [];
+    for(const item of cart){
+      const prod = db.find(p=>p.id===item.id);
+      const qty = Number(item.qty);
+      if(!prod || !Number.isInteger(qty) || qty<=0 || qty>prod.stock){ showToast('Product unavailable'); return; }
+      prod.stock -= qty;
+      total += prod.price*qty;
+      verified.push({ id:prod.id, name:prod.name, price:prod.price, qty, size:item.size });
+    }
+    saveProducts(db);
+    const order = {
+      id:'ORD-'+Date.now(),
+      customerName: document.getElementById('custName').value.trim().slice(0,80),
+      phone: document.getElementById('custPhone').value.trim().slice(0,30),
+      city: document.getElementById('custCity').value.trim().slice(0,50),
+      address: document.getElementById('custAddress').value.trim().slice(0,200),
+      items:verified, total, status:'pending', createdAt:new Date().toISOString()
+    };
+    orders.unshift(order); saveOrders(orders);
+    products = loadProducts();
+
+    const itemsText = verified.map((it, i) => {
+      const prod = products.find(p=>p.id===it.id);
+      const img = prod ? prod.image : '';
+      const cleanImg = (img && img.startsWith('http')) ? img.split('?')[0] : img;
+      let line = `${i+1}. ${it.name[currentLang]||it.name.en}\n   Size: ${it.size} | Qty: ${it.qty} | Price: ${it.price*it.qty} MAD`;
+      if (cleanImg && cleanImg.startsWith('http')) line += `\n${cleanImg}`;
+      else if (img && img.startsWith('data:')) line += `\n(image attached)`;
+      return line;
+    }).join('\n\n');
+    const msg = `NEW ORDER: ${order.id}\n\n--- Customer ---\nName: ${order.customerName}\nPhone: ${order.phone}\nCity: ${order.city}\nAddress: ${order.address}\n\n--- Items ---\n${itemsText}\n\n--- Total ---\nTotal: ${total} MAD`;
+
+    // Push order to cloud FIRST (max ~6s), then open WhatsApp directly
+    (async () => {
+      await cloudSaveOrder(order);
+      cart = []; saveCart(); form.reset(); cartDrawer.classList.remove('open');
+      renderProducts();
+      showToast(i18n[currentLang].orderSuccess + order.id);
+      window.location.href = 'https://wa.me/' + ADMIN_PHONE + '?text=' + encodeURIComponent(msg);
+    })();
+
+  });
+
+  // ================= IMAGE UPLOAD =================
+  const chooseImgBtn = document.getElementById('chooseImgBtn');
+  const prodImageFile = document.getElementById('prodImageFile');
+  const imgPreview = document.getElementById('imgPreview');
+  chooseImgBtn.addEventListener('click', () => prodImageFile.click());
+  prodImageFile.addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    if(!file.type.startsWith('image/')) { showToast('Invalid image'); return; }
+    if(file.size > 2 * 1024 * 1024) { showToast('Image too large (max 2MB)'); return; }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const maxDim = 900;
+        let w = img.width, h = img.height;
+        if (w > maxDim || h > maxDim) { if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; } else { w = Math.round(w * maxDim / h); h = maxDim; } }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        currentImageData = canvas.toDataURL('image/jpeg', 0.82);
+        imgPreview.src = currentImageData;
+        imgPreview.classList.add('show');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Edit image upload
+  const editChooseImgBtn = document.getElementById('editChooseImgBtn');
+  const editImageFile = document.getElementById('editImageFile');
+  const editImgPreview = document.getElementById('editImgPreview');
+  if(editChooseImgBtn){
+    editChooseImgBtn.addEventListener('click', () => editImageFile.click());
+    editImageFile.addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if(!file) return;
+      if(!file.type.startsWith('image/')) { showToast('Invalid image'); return; }
+      if(file.size > 2 * 1024 * 1024) { showToast('Image too large (max 2MB)'); return; }
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 900;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) { if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; } else { w = Math.round(w * maxDim / h); h = maxDim; } }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          editImageData = canvas.toDataURL('image/jpeg', 0.82);
+          editImgPreview.src = editImageData;
+          editImgPreview.classList.add('show');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // ================= ADMIN =================
+  let brandClicks=0, clickTimer=null;
+  const adminModal = document.getElementById('adminModal');
+  document.getElementById('brandLogo').addEventListener('click', () => {
+    brandClicks+=1; clearTimeout(clickTimer);
+    clickTimer = setTimeout(()=>{ brandClicks=0; }, 1800);
+    if(brandClicks>=5){ brandClicks=0; openAdminModal(); }
+  });
+  function openAdminModal(){
+    adminModal.classList.add('open');
+    if(sessionStorage.getItem(STORAGE_KEYS.admin)==='1'){ showAdminDashboard(); }
+    else { document.getElementById('adminLoginView').classList.remove('hidden'); document.getElementById('adminDashboardView').classList.add('hidden'); }
+  }
+  document.getElementById('closeAdminBtn').addEventListener('click', () => {
+    sessionStorage.removeItem(STORAGE_KEYS.admin);
+    if (sb) sb.auth.signOut();
+    adminModal.classList.remove('open');
+  });
+  document.getElementById('adminLoginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const errEl = document.getElementById('adminLoginError'); errEl.textContent='';
+    const pw = document.getElementById('adminPasswordInput').value;
+    if (sb) {
+      // Cloud mode: ONE password for ALL devices (Supabase Auth)
+      try {
+        const r = await sbLogin(pw);
+        if (!r.ok) { errEl.textContent = r.network ? 'Connection error' : (r.msg || 'Wrong password'); return; }
+        sessionStorage.setItem(STORAGE_KEYS.admin,'1');
+        e.target.reset(); showAdminDashboard(); resetSessionTimer();
+        seedCloudIfEmpty();
+      } catch (err) { errEl.textContent = 'Connection error'; }
+      return;
+    }
+    if(pw === getAdminPassword()){
+      sessionStorage.setItem(STORAGE_KEYS.admin,'1');
+      e.target.reset(); showAdminDashboard(); resetSessionTimer();
+    } else { errEl.textContent = 'Wrong password'; }
+  });
+  document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+    sessionStorage.removeItem(STORAGE_KEYS.admin);
+    if (sb) sb.auth.signOut();
+    adminModal.classList.remove('open');
+  });
+
+  // Change password
+  document.getElementById('changePwdBtn').addEventListener('click', () => {
+    document.getElementById('changePwdBox').classList.toggle('hidden');
+  });
+  document.getElementById('cpCancelBtn').addEventListener('click', () => {
+    document.getElementById('changePwdBox').classList.add('hidden');
+  });
+  document.getElementById('cpSaveBtn').addEventListener('click', async () => {
+    const errEl = document.getElementById('cpError');
+    errEl.textContent = '';
+    const cur = document.getElementById('cpCurrent').value;
+    const nw = document.getElementById('cpNew').value;
+    const cf = document.getElementById('cpConfirm').value;
+    const dict = i18n[currentLang];
+    if(nw.length < 6){ errEl.textContent = dict.pwdShort; return; }
+    if(nw !== cf){ errEl.textContent = dict.pwdMismatch; return; }
+    if (sb) {
+      // Cloud mode: verify current password, then change it in Supabase (valid on ALL devices)
+      try {
+        const r = await sbLogin(cur);
+        if (!r.ok) { errEl.textContent = r.network ? 'Connection error' : (r.msg || dict.pwdWrong); return; }
+        const { error: e2 } = await sb.auth.updateUser({ password: nw });
+        if (e2) { errEl.textContent = e2.message || 'Error'; return; }
+      } catch (err) { errEl.textContent = 'Connection error'; return; }
+    } else {
+      if(cur !== getAdminPassword()){ errEl.textContent = dict.pwdWrong; return; }
+      setAdminPassword(nw);
+    }
+    document.getElementById('cpCurrent').value='';
+    document.getElementById('cpNew').value='';
+    document.getElementById('cpConfirm').value='';
+    document.getElementById('changePwdBox').classList.add('hidden');
+    showToast(dict.pwdChanged);
+  });
+
+  function showAdminDashboard(){
+    document.getElementById('adminLoginView').classList.add('hidden');
+    document.getElementById('adminDashboardView').classList.remove('hidden');
+    renderAdminProducts(); loadAdminOrders();
+  }
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.add('hidden'));
+    document.getElementById(btn.dataset.tab).classList.remove('hidden');
+  }));
+
+  function renderAdminProducts(){
+    document.getElementById('adminProductsList').innerHTML = products.map(p => `
+      <div class="admin-row">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="${p.image}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;" />
+          <div><strong>${escapeHTML(p.name[currentLang]||p.name.en)}</strong> <span class="muted">(${p.price} MAD | Stock: ${p.stock} | ${(p.sizes||[]).join(',')})</span></div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn-outline edit-prod-btn" data-id="${escapeHTML(p.id)}">${i18n[currentLang].edit}</button>
+          <button class="btn-outline del-prod-btn" data-id="${escapeHTML(p.id)}">${i18n[currentLang].delete}</button>
+        </div>
+      </div>`).join('');
+  }
+
+  document.getElementById('adminProductsList').addEventListener('click', e => {
+    const editBtn = e.target.closest('.edit-prod-btn');
+    const delBtn = e.target.closest('.del-prod-btn');
+    if(delBtn){
+      const delId = delBtn.dataset.id;
+      products = products.filter(p=>p.id!==delId);
+      saveProducts(products); renderAdminProducts(); renderProducts();
+      cloudDeleteProduct(delId);
+      return;
+    }
+    if(editBtn){
+      const p = products.find(x=>x.id===editBtn.dataset.id);
+      if(!p) return;
+      editingProductId = p.id;
+      editImageData = null;
+      document.getElementById('editProdId').textContent = p.id;
+      document.getElementById('editNameEn').value = p.name.en;
+      document.getElementById('editNameFr').value = p.name.fr;
+      document.getElementById('editNameAr').value = p.name.ar;
+      document.getElementById('editCategory').value = p.category;
+      document.getElementById('editPrice').value = p.price;
+      document.getElementById('editStock').value = p.stock;
+      document.querySelectorAll('.edit-size-cb').forEach(cb => { cb.checked = (p.sizes||[]).includes(cb.value); });
+      const prev = document.getElementById('editImgPreview');
+      prev.src = p.image; prev.classList.add('show');
+      document.getElementById('editProductBox').classList.remove('hidden');
+      document.getElementById('editProductBox').scrollIntoView({behavior:'smooth'});
+    }
+  });
+
+  document.getElementById('editCancelBtn').addEventListener('click', () => {
+    document.getElementById('editProductBox').classList.add('hidden');
+    editingProductId = null; editImageData = null;
+  });
+
+  document.getElementById('editProductForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if(!editingProductId) return;
+    const p = products.find(x=>x.id===editingProductId);
+    if(!p) return;
+    const form = e.target;
+    const sizes = Array.from(document.querySelectorAll('.edit-size-cb:checked')).map(cb=>cb.value);
+    if(sizes.length===0){ showToast('Select at least one size'); return; }
+    p.name.en = form.querySelector('#editNameEn').value.trim().slice(0,80);
+    p.name.fr = form.querySelector('#editNameFr').value.trim().slice(0,80);
+    p.name.ar = form.querySelector('#editNameAr').value.trim().slice(0,80);
+    p.category = form.querySelector('#editCategory').value;
+    p.price = Number(form.querySelector('#editPrice').value);
+    p.stock = Number(form.querySelector('#editStock').value);
+    p.sizes = sizes;
+    if(editImageData) p.image = editImageData;
+    saveProducts(products);
+    cloudSaveProduct(p);
+    document.getElementById('editProductBox').classList.add('hidden');
+    editingProductId = null; editImageData = null;
+    renderAdminProducts(); renderProducts();
+    showToast('Product updated!');
+  });
+
+  document.getElementById('addProductForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const form = e.target;
+    if(!currentImageData){ showToast('Please choose an image'); return; }
+    const sizes = Array.from(document.querySelectorAll('.add-size-cb:checked')).map(cb=>cb.value);
+    if(sizes.length===0){ showToast('Select at least one size'); return; }
+    const newP = {
+      id: 'p'+Date.now(),
+      name: { en: form.querySelector('#prodNameEn').value.trim().slice(0,80), fr: form.querySelector('#prodNameFr').value.trim().slice(0,80), ar: form.querySelector('#prodNameAr').value.trim().slice(0,80) },
+      category: form.querySelector('#prodCategory').value,
+      price: Number(form.querySelector('#prodPrice').value),
+      stock: Number(form.querySelector('#prodStock').value),
+      sizes: sizes,
+      image: currentImageData
+    };
+    if(!newP.name.en||!newP.name.fr||!newP.name.ar || !['hoodies','jackets','tshirts','pants','glasses','shoes'].includes(newP.category) || !Number.isFinite(newP.price)||newP.price<=0 || !Number.isInteger(newP.stock)||newP.stock<0){ showToast('Invalid fields'); return; }
+    products.unshift(newP); saveProducts(products);
+    cloudSaveProduct(newP);
+    form.reset();
+    document.querySelectorAll('.add-size-cb').forEach((cb,i)=>{ cb.checked = (i<2); });
+    currentImageData=null; imgPreview.classList.remove('show'); imgPreview.src='';
+    renderAdminProducts(); renderProducts(); showToast('Product added!');
+  });
+
+  function loadAdminOrders(){
+    const list = document.getElementById('adminOrdersList');
+    const ords = loadOrders();
+    list.innerHTML = ords.length===0 ? '<p class="muted">No orders yet.</p>' : ords.map(o => `
+      <div class="admin-row">
+        <div><strong>${escapeHTML(o.id)} — ${escapeHTML(o.customerName)}</strong><div class="muted">${escapeHTML(o.phone)} | ${escapeHTML(o.city)} — ${o.total} MAD</div></div>
+        <select class="order-status-sel" data-id="${escapeHTML(o.id)}">
+          <option value="pending" ${o.status==='pending'?'selected':''}>Pending</option>
+          <option value="confirmed" ${o.status==='confirmed'?'selected':''}>Confirmed</option>
+          <option value="shipped" ${o.status==='shipped'?'selected':''}>Shipped</option>
+        </select>
+      </div>`).join('');
+  }
+  document.getElementById('adminOrdersList').addEventListener('change', e => {
+    const sel = e.target.closest('.order-status-sel');
+    if(!sel) return;
+    const ords = loadOrders();
+    const o = ords.find(x=>x.id===sel.dataset.id);
+    if(o){ o.status = sel.value; saveOrders(ords); cloudUpdateOrder(o.id, o.status); showToast('Order updated'); }
+  });
+
+  // ================= INIT =================
+  applyLanguage(currentLang);
+  renderProducts();
+  renderCart();
+  // Cloud status badge in admin login (green = synced everywhere, orange = local only)
+  (function () {
+    const el = document.getElementById('cloudStatus');
+    if (!el) return;
+    if (sb) { el.textContent = 'CLOUD CONNECTED — products & password sync on ALL devices'; el.style.color = '#2ecc71'; }
+    else { el.textContent = 'LOCAL MODE — NOT synced. Fill SUPABASE_URL + ANON KEY in index.html (see README)'; el.style.color = '#e67e22'; }
+  })();
+  syncFromCloud().catch(() => {});   // pull shared data from Supabase (all devices see the same site)
+  </script>
+</body>
+</html>

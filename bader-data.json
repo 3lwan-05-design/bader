@@ -1,0 +1,109 @@
+{
+  "settings": {
+    "adminSalt": "c4a451a93f9bb1e1a1d00ea4f7ad94f8",
+    "adminPasswordHash": "de19afbda943b2ce9491b4fda0ee3b5d7620b4d3719ae731ec9505c8bc6806ea97e510931e009342095c2e847c78f294bc102036d36388a965c36a0f0b087258"
+  },
+  "products": [
+    {
+      "id": "p1",
+      "name": {
+        "en": "Oversized Essential Hoodie",
+        "fr": "Hoodie Oversize Essentiel",
+        "ar": "هودي أوفرسايز أساسي"
+      },
+      "category": "hoodies",
+      "price": 349,
+      "stock": 15,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+      "id": "p2",
+      "name": {
+        "en": "Urban Streetwear Jacket",
+        "fr": "Veste Streetwear Urbaine",
+        "ar": "جاكيت ستريت وير عصري"
+      },
+      "category": "jackets",
+      "price": 599,
+      "stock": 8,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+      "id": "p3",
+      "name": {
+        "en": "Minimalist Heavy Tee",
+        "fr": "T-Shirt Épais Minimaliste",
+        "ar": "تيشيرت قطني فاخر"
+      },
+      "category": "tshirts",
+      "price": 179,
+      "stock": 25,
+      "sizes": [
+        "S",
+        "M"
+      ],
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+      "id": "p4",
+      "name": {
+        "en": "Tailored Cargo Pants",
+        "fr": "Pantalon Cargo Ajusté",
+        "ar": "سروال كارغو أنيق"
+      },
+      "category": "pants",
+      "price": 429,
+      "stock": 12,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+      "id": "p5",
+      "name": {
+        "en": "Classic Leather Sneakers",
+        "fr": "Baskets en Cuir Classiques",
+        "ar": "أحذية رياضية جلدية كلاسيكية"
+      },
+      "category": "shoes",
+      "price": 499,
+      "stock": 10,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80"
+    },
+    {
+      "id": "p6",
+      "name": {
+        "en": "Classic Reading Glasses",
+        "fr": "Lunettes de Lecture Classiques",
+        "ar": "نظارات قراءة كلاسيكية"
+      },
+      "category": "glasses",
+      "price": 199,
+      "stock": 15,
+      "sizes": [
+        "M"
+      ],
+      "image": "https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=700&q=80"
+    }
+  ],
+  "orders": []
+}
